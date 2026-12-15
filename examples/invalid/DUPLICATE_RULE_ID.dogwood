@@ -1,0 +1,4 @@
+@id(same)
+deny shell "sudo *";
+@id(same)
+deny shell "rm -rf *";

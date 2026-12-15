@@ -1,0 +1,31 @@
+version: "0.1"
+rules:
+  - id: models-allow
+    capability: model_use
+    effect: allow
+    match: ["claude-*"]
+  - id: builtin-ask
+    capability: builtin
+    effect: ask
+  - id: egress-allow
+    capability: network_egress
+    effect: allow
+    match: ["*.example.com"]
+settings:
+  default_model: !replace "claude-sonnet-4.5"
+  model_governance.enabled: !locked true
+  web_tools.enabled: true
+  mcp_tools.enabled: false
+  sandbox.fs_mode: !locked "block"
+  sandbox.network_mode: !locked "common_dependencies"
+  prompt_logging.enabled: !locked true
+  prompt_logging.destination: "s3://my-bucket/prompts/"
+  user_activity_report.enabled: true
+  user_activity_report.csv_export: true
+  user_activity_report.csv_destination: "s3://my-bucket/reports/"
+  user_activity_report.otel_export: true
+  user_activity_report.otel_secret_arn: "arn:aws:secretsmanager:us-east-1:111122223333:secret:otel"
+  user_activity_report.otel_protocol: http/protobuf
+  user_activity_report.otel_temporality: Delta
+  crew_sandbox_min_level: !locked strict
+  credit_pool.usage_limit: 500
