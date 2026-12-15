@@ -1,0 +1,21 @@
+# Kiro Crew lockdown
+@id(api-keys-deny)
+deny apikey_create;
+
+@id(yolo-deny)
+deny permission_mode "yolo";
+
+@id(browser-admins-only-allow)
+allow browser_use when group("platform-admins-id");
+
+@id(browser-others-deny)
+deny browser_use when !group("platform-admins-id");
+
+@id(filesystem-ask)
+ask filesystem;
+
+@id(workflows-deny)
+deny fs_write "**/.github/workflows/**" when !(group("release-managers-id") || user == "ci-user-id");
+
+@id(egress-allow)
+allow network_egress "*.example.com", "api.internal.test";

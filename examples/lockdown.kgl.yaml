@@ -1,0 +1,29 @@
+version: "0.1"
+rules:
+  - id: api-keys-deny
+    capability: apikey_create
+    effect: deny
+  - id: yolo-deny
+    capability: permission_mode
+    effect: deny
+    match: ["yolo"]
+  - id: browser-admins-only-allow
+    capability: browser_use
+    effect: allow
+    when: 'groups in ["platform-admins-id"]'
+  - id: browser-others-deny
+    capability: browser_use
+    effect: deny
+    when: '!(groups in ["platform-admins-id"])'
+  - id: filesystem-ask
+    capability: filesystem
+    effect: ask
+  - id: workflows-deny
+    capability: fs_write
+    effect: deny
+    match: ["**/.github/workflows/**"]
+    when: '!(groups in ["release-managers-id"] || user == "ci-user-id")'
+  - id: egress-allow
+    capability: network_egress
+    effect: allow
+    match: ["*.example.com", "api.internal.test"]

@@ -1,0 +1,39 @@
+version: "0.1"
+rules:
+  - id: model-use-allow
+    capability: model_use
+    effect: allow
+    match: ["claude-*"]
+  - id: models-deny-opus-for-contractors
+    capability: model_use
+    effect: deny
+    match: ["claude-opus-*"]
+    when: 'groups in ["contractors-id"]'
+  - id: web-search-ask
+    capability: web_search
+    effect: ask
+  - id: shell-ask
+    capability: shell
+    effect: ask
+  - id: shell-deny-destructive
+    capability: shell
+    effect: deny
+    match: ["rm -rf *", "sudo *"]
+  - id: secrets-deny
+    capability: fs_read
+    effect: deny
+    match: ["**/.env"]
+    exclude: ["**/.env.example"]
+  - id: git-push-ask
+    capability: shell
+    effect: ask
+    match: ["git push *"]
+    when: '!(groups in ["release-managers-id"]) && user != "bot-user-id"'
+settings:
+  default_model: !replace "claude-sonnet-4.5"
+  model_governance.enabled: true
+  sandbox.fs_mode: !locked "block"
+  sandbox.network_mode: !locked "default_blocked"
+  prompt_logging.enabled: true
+  prompt_logging.destination: "s3://my-bucket/prompts/"
+  crew_sandbox_min_level: standard

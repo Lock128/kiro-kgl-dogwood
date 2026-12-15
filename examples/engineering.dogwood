@@ -1,0 +1,31 @@
+# Engineering policy (Dogwood syntax, assumed; see docs/dogwood.md)
+version "0.1";
+
+@id(model-use-allow)
+allow model_use "claude-*";
+
+@id(models-deny-opus-for-contractors)
+deny model_use "claude-opus-*" when group("contractors-id");
+
+@id(web-search-ask)
+ask web_search;
+
+@id(shell-ask)
+ask shell;
+
+@id(shell-deny-destructive)
+deny shell "rm -rf *", "sudo *";
+
+@id(secrets-deny)
+deny fs_read "**/.env" except "**/.env.example";
+
+@id(git-push-ask)
+ask shell "git push *" when !group("release-managers-id") && user != "bot-user-id";
+
+set default_model = "claude-sonnet-4.5" replace;
+set model_governance.enabled = true;
+set sandbox.fs_mode = block locked;
+set sandbox.network_mode = default_blocked locked;
+set prompt_logging.enabled = true;
+set prompt_logging.destination = "s3://my-bucket/prompts/";
+set crew_sandbox_min_level = standard;
