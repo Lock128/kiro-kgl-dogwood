@@ -1,0 +1,2 @@
+@id(Bad_ID)
+deny shell "sudo *";

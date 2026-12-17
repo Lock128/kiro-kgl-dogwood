@@ -1,0 +1,29 @@
+# Settings-heavy policy: governance, sandbox, logging and reporting (Dogwood syntax, assumed; see docs/dogwood.md)
+version "0.1";
+
+@id(models-allow)
+allow model_use "claude-*";
+
+@id(builtin-ask)
+ask builtin;
+
+@id(egress-allow)
+allow network_egress "*.example.com";
+
+set default_model = "claude-sonnet-4.5" replace;
+set model_governance.enabled = true locked;
+set web_tools.enabled = true;
+set mcp_tools.enabled = false;
+set sandbox.fs_mode = block locked;
+set sandbox.network_mode = common_dependencies locked;
+set prompt_logging.enabled = true locked;
+set prompt_logging.destination = "s3://my-bucket/prompts/";
+set user_activity_report.enabled = true;
+set user_activity_report.csv_export = true;
+set user_activity_report.csv_destination = "s3://my-bucket/reports/";
+set user_activity_report.otel_export = true;
+set user_activity_report.otel_secret_arn = "arn:aws:secretsmanager:us-east-1:111122223333:secret:otel";
+set user_activity_report.otel_protocol = "http/protobuf";
+set user_activity_report.otel_temporality = Delta;
+set crew_sandbox_min_level = strict locked;
+set credit_pool.usage_limit = 500;

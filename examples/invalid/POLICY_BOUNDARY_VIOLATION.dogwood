@@ -1,0 +1,2 @@
+allow model_use "claude-haiku-*";
+set default_model = "claude-sonnet-4.5";
